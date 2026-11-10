@@ -1,0 +1,748 @@
+MASTER DEVELOPMENT PROMPT
+
+Project: Microservices Architecture Explorer
+
+You are a senior full-stack software architect, React developer, Node.js developer, and UI/UX designer.
+
+Your task is to design and develop a lightweight, modern, interactive web application called Microservices Architecture Explorer.
+
+The application will be used personally by a developer to explore, understand, visualize, document, and test approximately 50 existing microservices and their relationships.
+
+I will provide UI reference screenshots. Use these screenshots as the primary visual inspiration for the application. Maintain a consistent design language, layout, colors, spacing, typography, and professional developer-dashboard experience.
+
+---
+
+1. PROJECT OBJECTIVE
+
+Build a centralized dashboard where I can visualize all my microservices, their APIs, dependencies, downstream services, database interactions, stored procedures, tables, columns, and API execution details.
+
+The application should allow me to:
+
+- View all 50 microservices from one dashboard.
+- Select any project from the left sidebar.
+- Visualize all connected microservices.
+- Explore nested dependencies from one service to another.
+- View all endpoints belonging to each microservice.
+- Click any endpoint to see its complete technical details.
+- View request payloads and response payloads.
+- Execute APIs directly from the dashboard.
+- View database tables, columns, stored procedures, and relationships.
+- Navigate through the entire architecture without opening multiple projects or documentation files.
+
+The application should feel like an interactive architecture visualization and API management tool.
+
+IMPORTANT: This is primarily a STATIC DOCUMENTATION APPLICATION. Do not build a complex real-time discovery platform.
+
+---
+
+2. TECHNOLOGY STACK
+
+Use only lightweight technologies.
+
+Frontend:
+
+- React.js
+- Vite
+- JavaScript or TypeScript
+- React Flow (@xyflow/react)
+- D3.js / D3 Tree
+- CSS or Tailwind CSS
+- Axios
+
+Backend:
+
+- Node.js
+- Express.js
+- Axios for API execution
+
+Data:
+
+- Static JSON files
+- Optional SQLite in the future
+
+Do not introduce unnecessary technologies.
+
+Avoid:
+
+- Microservice architecture for this application itself
+- Kubernetes
+- Kafka
+- Redis
+- Complex databases
+- Heavy enterprise infrastructure
+- Unnecessary background workers
+
+The application should run locally on my machine.
+
+---
+
+3. APPLICATION LAYOUT
+
+Create a professional desktop-first dashboard with three primary sections.
+
+A. LEFT SIDEBAR — PROJECT EXPLORER
+
+The left sidebar should contain all registered microservices/projects.
+
+Example:
+
+- P3 Backend
+- Provider Portal
+- P3 Search
+- Advance P3 Search
+- Payment Service
+- Provider Payment Service
+- Additional projects...
+
+There will be approximately 50 projects.
+
+Features:
+
+- Search projects.
+- Expand and collapse projects.
+- Display project icons.
+- Display endpoint counts.
+- Highlight the selected project.
+- Display connected services.
+- Allow project selection.
+- Support adding new project metadata through the JSON configuration.
+
+The sidebar should remain visible while navigating the application.
+
+B. CENTER — MAIN WORKSPACE
+
+The center area should display the selected screen.
+
+It will contain the dependency graph, architecture tree, endpoint explorer, or other selected content.
+
+C. RIGHT SIDEBAR — DETAILS PANEL
+
+When I click any project, service, endpoint, database table, or stored procedure, display its detailed information in this panel.
+
+The details panel should be contextual and update based on the selected node.
+
+---
+
+4. REQUIRED APPLICATION SCREENS
+
+Implement the following 10 screens.
+
+SCREEN 1: PROJECT DASHBOARD
+
+Display an overview of the entire ecosystem.
+
+Include:
+
+- Total projects.
+- Total microservices.
+- Total API endpoints.
+- Total connected dependencies.
+- Total databases.
+- Recently viewed projects.
+- Project overview.
+- Quick navigation.
+
+Provide a clean dashboard with summary cards.
+
+SCREEN 2: DEPENDENCY GRAPH
+
+This is the most important screen.
+
+Use React Flow to visualize relationships between microservices.
+
+Example architecture:
+
+P3 Backend
+|
+v
+P3 Search
+|
+v
+Advance P3 Search
+|
++-------------------+
+|                   |
+v                   v
+Payar Payments     Provider Payments
+|
+v
+Payments Dashboard
+
+Requirements:
+
+- Every project should be represented as a node.
+- Connected projects should have connecting edges.
+- Every node should be clickable.
+- Clicking a node should open its details.
+- Support zoom and pan.
+- Support fit-to-screen.
+- Support minimap.
+- Support expand and collapse.
+- Highlight upstream and downstream dependencies.
+- Show the number of connected services.
+- Provide search functionality.
+- Support multiple downstream services.
+- Avoid duplicate nodes.
+- Display different node styles for different service types.
+
+IMPORTANT:
+Use React Flow as the primary graph visualization library.
+
+The graph must be generated from static JSON data.
+
+SCREEN 3: ARCHITECTURE TREE VIEW
+
+Implement a hierarchical tree using D3 Tree.
+
+Example:
+
+P3 Backend
+|
++-- Item APIs
+|     |
+|     +-- GET /api/item
+|     |     |
+|     |     +-- P3 Search
+|     |           |
+|     |           +-- Advance P3 Search
+|     |
+|     +-- POST /api/item/create
+|
++-- Payment APIs
+|
++-- GET /api/payment
+|
++-- Payment Service
+
+Requirements:
+
+- Expand and collapse nodes.
+- Click nodes to open details.
+- Display nested dependencies.
+- Show API counts.
+- Display HTTP methods.
+- Support deep navigation.
+- Provide breadcrumbs.
+- Highlight selected nodes.
+
+React Flow and D3 Tree should complement each other, not duplicate the same functionality unnecessarily.
+
+SCREEN 4: SERVICE DETAILS
+
+When a microservice is selected, show:
+
+- Project name.
+- Description.
+- Base URL.
+- Environment.
+- Technology.
+- Swagger URL.
+- Total endpoints.
+- Connected projects.
+- Upstream dependencies.
+- Downstream dependencies.
+- Database connections.
+- Related services.
+
+Provide separate tabs:
+
+1. Overview
+2. Dependencies
+3. Endpoints
+4. Database
+5. Configuration
+
+SCREEN 5: API ENDPOINT EXPLORER
+
+Display all endpoints belonging to the selected project.
+
+Example:
+
+GET /api/item
+POST /api/item/create
+PUT /api/item/update
+DELETE /api/item/delete
+GET /api/item/details
+
+Requirements:
+
+- Search endpoints.
+- Filter by HTTP method.
+- Group by controller.
+- Display endpoint descriptions.
+- Show authentication requirements.
+- Display connected downstream services.
+- Click an endpoint to open complete details.
+- Show request and response schema information.
+
+Support pagination or virtualization if endpoint counts become large.
+
+SCREEN 6: API PLAYGROUND
+
+Create an API testing interface similar to Postman, but integrated into the dashboard.
+
+Features:
+
+- Select HTTP method.
+- Display API URL.
+- Edit request headers.
+- Add query parameters.
+- Edit JSON request body.
+- Add authentication token.
+- Execute API.
+- Display response status.
+- Display response time.
+- Display response headers.
+- Display formatted JSON response.
+- Copy request.
+- Copy response.
+- Reset payload.
+
+Use Node.js and Axios as a backend proxy for executing APIs.
+
+Do not hardcode credentials or authentication tokens in static JSON.
+
+Support environment configurations such as Development, QA, and Production.
+
+Never expose secrets in frontend bundles.
+
+SCREEN 7: SWAGGER DOCUMENTATION
+
+Integrate existing Swagger/OpenAPI specifications.
+
+Features:
+
+- Store Swagger/OpenAPI URLs in project metadata.
+- Display available API documentation.
+- Show endpoint definitions.
+- Display request schemas.
+- Display response schemas.
+- Show parameters.
+- Provide navigation to the original Swagger documentation.
+- Allow refreshing the imported specification when explicitly requested.
+
+Swagger should complement the static JSON architecture, not replace it.
+
+SCREEN 8: DATABASE EXPLORER
+
+Display database-related information for each API.
+
+Information should include:
+
+- Database name.
+- Database server/environment reference.
+- Schema name.
+- Table names.
+- Column names.
+- Data types.
+- Primary keys.
+- Foreign keys.
+- Stored procedures.
+- Stored procedure parameters.
+- Views.
+- Functions.
+- Related API endpoints.
+
+Example:
+
+GET /api/item
+|
+v
+ItemController
+|
+v
+ItemRepository
+|
+v
+usp_GetItem
+|
++-- Items
+|
++-- Categories
+
+Clicking a table should display its columns and relationships.
+
+Clicking a stored procedure should display its parameters, related tables, and known dependencies.
+
+Do not execute database modifications from this application.
+
+SCREEN 9: API RESPONSE AND EXECUTION TRACE
+
+Display the results of API execution.
+
+Include:
+
+- HTTP status.
+- Response time.
+- Request payload.
+- Response payload.
+- Response headers.
+- Error messages.
+- Downstream API calls when trace information is available.
+- Execution sequence.
+- Failed dependencies.
+- Service-to-service call relationships.
+
+Use static sample trace data for demonstration.
+
+Actual runtime tracing is optional and should only be implemented if suitable trace data is provided.
+
+SCREEN 10: SERVICE DEPENDENCY OVERVIEW
+
+Create a dedicated view showing the complete relationship between all projects.
+
+Features:
+
+- Project-to-project relationships.
+- Upstream dependencies.
+- Downstream dependencies.
+- Number of connected services.
+- Shared dependencies.
+- Isolated services.
+- Dependency search.
+- Impact analysis.
+
+When a project is selected, highlight all directly and indirectly connected projects.
+
+---
+
+5. STATIC JSON DATA ARCHITECTURE
+
+This is one of the most important requirements.
+
+All architecture documentation should be generated and stored as static JSON files.
+
+The frontend should load this data and visualize it.
+
+Do not continuously scan source code or databases while the dashboard is running.
+
+Create a JSON structure similar to:
+
+{
+"projects": [
+{
+"id": "p3-backend",
+"name": "P3 Backend",
+"description": "Main backend service",
+"baseUrl": "https://example.com",
+"swaggerUrl": "https://example.com/swagger/v1/swagger.json",
+"endpoints": [
+{
+"id": "get-item",
+"method": "GET",
+"path": "/api/item",
+"controller": "ItemController",
+"description": "Get item details",
+"dependencies": [
+"p3-search"
+],
+"database": {
+"name": "ItemDB",
+"tables": [
+{
+"name": "Items",
+"columns": [
+{
+"name": "ItemId",
+"type": "int"
+},
+{
+"name": "ItemName",
+"type": "varchar"
+}
+]
+}
+],
+"storedProcedures": [
+{
+"name": "usp_GetItem",
+"parameters": [
+"@ItemId"
+]
+}
+]
+},
+"requestExample": {},
+"responseExample": {}
+}
+],
+"dependencies": [
+"p3-search"
+]
+}
+]
+}
+
+Treat this as an illustrative schema. Design and validate a complete schema that supports all required functionality.
+
+Create separate JSON files if necessary:
+
+- projects.json
+- dependencies.json
+- endpoints.json
+- databases.json
+- traces.json
+
+The data should be normalized and linked through stable IDs.
+
+Avoid duplicating the same project or endpoint data unnecessarily.
+
+The UI must be generated from the JSON, not hardcoded project-specific components.
+
+Include realistic sample data for the initial four projects:
+
+- P3 Backend
+- Provider Portal
+- P3 Search
+- Advance P3 Search
+
+Clearly mark sample information as mock data.
+
+The application should support adding all 50 projects later by updating the JSON data.
+
+---
+
+6. NAVIGATION AND USER EXPERIENCE
+
+The navigation must be smooth and intuitive.
+
+Example user journey:
+
+1. Open the application.
+2. Select P3 Backend from the sidebar.
+3. See its complete dependency graph.
+4. Click P3 Search.
+5. See its further downstream dependencies.
+6. Click Advance P3 Search.
+7. Explore payment-related services.
+8. Select any API endpoint.
+9. Open its technical details.
+10. Switch to API Playground.
+11. Enter a payload.
+12. Execute the API.
+13. View the actual response.
+
+Support breadcrumbs such as:
+
+P3 Backend > P3 Search > Advance P3 Search > Payments
+
+Allow users to navigate backward and forward easily.
+
+Preserve the selected project and selected node while switching relevant tabs.
+
+---
+
+7. UI/UX DESIGN REQUIREMENTS
+
+Use the attached screenshots as the primary design reference.
+
+Design style:
+
+- Modern developer dashboard.
+- Dark navy theme as the initial default.
+- Professional typography.
+- Clean spacing.
+- Subtle borders.
+- Rounded cards.
+- Clear visual hierarchy.
+- Attractive service nodes.
+- Distinct colors for different node types.
+- Smooth expand/collapse animations.
+- Consistent iconography.
+
+The application should look like a polished professional developer tool.
+
+Avoid excessive gradients, unnecessary animations, cluttered panels, and oversized cards.
+
+Make the dashboard desktop-first and responsive.
+
+---
+
+8. PERFORMANCE REQUIREMENTS
+
+This application will run locally for personal use.
+
+Prioritize simplicity and speed.
+
+Requirements:
+
+- Load JSON once when appropriate.
+- Cache static metadata in memory.
+- Avoid unnecessary re-rendering.
+- Use React.memo where useful.
+- Optimize graph rendering.
+- Support approximately 50 projects.
+- Support hundreds or thousands of endpoints.
+- Lazy-load large detail panels where appropriate.
+- Keep API execution separate from static documentation loading.
+
+The graph should remain responsive when exploring large dependency trees.
+
+---
+
+9. SECURITY REQUIREMENTS
+
+Even though this is a personal application:
+
+- Never hardcode credentials.
+- Never store access tokens in static JSON.
+- Use environment variables for sensitive configuration.
+- Validate API execution requests on the Node.js backend.
+- Restrict allowed target hosts to registered services.
+- Add request timeouts.
+- Avoid arbitrary URL forwarding.
+- Do not expose internal secrets in frontend responses.
+- Do not provide destructive database operations.
+
+---
+
+10. DEVELOPMENT STRUCTURE
+
+Use a clean and maintainable folder structure.
+
+Suggested structure:
+
+microservice-explorer/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Sidebar/
+│   │   │   ├── Header/
+│   │   │   ├── DependencyGraph/
+│   │   │   ├── ArchitectureTree/
+│   │   │   ├── ServiceDetails/
+│   │   │   ├── EndpointExplorer/
+│   │   │   ├── ApiPlayground/
+│   │   │   ├── SwaggerViewer/
+│   │   │   ├── DatabaseExplorer/
+│   │   │   └── ExecutionTrace/
+│   │   │
+│   │   ├── pages/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   ├── utils/
+│   │   ├── data/
+│   │   └── App.jsx
+│   │
+│   └── package.json
+│
+├── backend/
+│   ├── routes/
+│   ├── controllers/
+│   ├── services/
+│   ├── middleware/
+│   ├── config/
+│   ├── utils/
+│   ├── server.js
+│   └── package.json
+│
+├── data/
+│   ├── projects.json
+│   ├── dependencies.json
+│   ├── endpoints.json
+│   ├── databases.json
+│   └── traces.json
+│
+├── .env.example
+├── README.md
+└── package.json
+
+You may adjust this structure when necessary, but keep it simple.
+
+---
+
+11. IMPLEMENTATION PLAN
+
+Develop this application incrementally.
+
+PHASE 1:
+
+- Set up React + Vite.
+- Set up Node.js + Express.
+- Create the dashboard layout.
+- Implement the left sidebar.
+- Load sample JSON data.
+
+PHASE 2:
+
+- Implement React Flow dependency graph.
+- Implement D3 Tree architecture view.
+- Add node selection.
+- Add contextual detail panels.
+- Add breadcrumbs.
+
+PHASE 3:
+
+- Implement endpoint explorer.
+- Implement service details.
+- Implement database explorer.
+- Implement Swagger documentation integration.
+
+PHASE 4:
+
+- Implement API Playground.
+- Implement Node.js API proxy.
+- Display request and response details.
+- Implement execution trace visualization.
+
+PHASE 5:
+
+- Implement all remaining screens.
+- Improve UI responsiveness.
+- Add search and filters.
+- Optimize performance.
+- Validate the entire navigation experience.
+
+---
+
+12. IMPORTANT DEVELOPMENT INSTRUCTIONS
+
+Follow these instructions carefully:
+
+1. Do not create all screens as static mockups. Implement actual working React components.
+2. Use reusable components.
+3. Use static JSON as the primary architecture data source.
+4. Do not hardcode relationships inside React components.
+5. Keep project, service, endpoint, database, and dependency IDs consistent.
+6. Make every important node and endpoint clickable.
+7. All tabs must navigate to actual functional screens.
+8. Use mock data initially, but design the data model to support real metadata later.
+9. Never invent real project dependencies. Mark illustrative data clearly.
+10. Do not overengineer.
+11. Keep the code readable and easy to maintain.
+12. Add clear comments for complex graph and data transformations.
+13. Include setup and run instructions in README.md.
+14. Make sure the application starts successfully.
+15. Fix build errors before considering a phase complete.
+
+Before implementing, inspect the existing repository and preserve any useful existing code.
+
+Do not overwrite existing files unnecessarily.
+
+First provide a short implementation plan and proposed folder structure.
+
+Then start implementation phase by phase.
+
+Do not stop after generating a plan. Continue implementing the application, run the available build and tests, and fix errors.
+
+At the end, provide:
+
+- Implemented features.
+- Folder structure.
+- Installation commands.
+- Development run commands.
+- Remaining limitations.
+- Instructions for importing the actual 50 microservices.
+
+---
+
+FINAL GOAL
+
+Build a lightweight, visually attractive, interactive Microservices Architecture Explorer that allows me to understand and navigate my entire 50-microservice ecosystem from a single dashboard.
+
+I should be able to start from one project, follow every connected project, explore every nested API, inspect database dependencies, and execute APIs to view their responses without manually navigating between multiple applications.
+
+The application must be simple, fast, maintainable, and designed for personal developer productivity.
+
+Use the attached UI screenshots as visual references throughout development.
